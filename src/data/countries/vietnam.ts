@@ -137,9 +137,9 @@ export const vietnamData = {
       location: "Ha Long Bay, Vietnam",
       heroImage: vnBoatCruise,
       description:
-        "This morning, we depart Hanoi for the breathtaking Ha Long Bay, famous for its emerald waters and towering limestone karsts. Board your overnight cruise and settle into your cabin before enjoying a buffet lunch as we sail deeper into the bay. The afternoon includes kayaking through cave exploring, and a Vietnamese cooking class onboard. As the sun sets over the dramatic landscape, we enjoy a beautifully prepared Vietnamese dinner on board, a truly unforgettable setting.",
+        "This morning, we depart Hanoi for the breathtaking Ha Long Bay, famous for its emerald waters and towering limestone karsts. Board your overnight cruise and settle into your cabin before enjoying lunch as we sail deeper into the bay. The afternoon includes kayaking and cave exploring. As the sun sets over the dramatic landscape, we enjoy a beautifully prepared Vietnamese dinner on board, a truly unforgettable setting.",
       meals: "Lunch, Dinner",
-      highlights: "Kayaking, cooking class, Overnight Cruise",
+      highlights: "Kayaking, cave exploring, Overnight Cruise",
       accommodation: { name: "Ha Long Bay overnight cruise or similar" },
     },
     {
@@ -179,9 +179,9 @@ export const vietnamData = {
       location: "Hoi An, Vietnam",
       heroImage: vnBikeRide,
       description:
-        "After breakfast, enjoy a scenic bicycle ride through rice fields and rural villages surrounding Hoi An. Next, experience a traditional basket boat ride through coconut groves. We then enjoy lunch before a free afternoon for shopping, tailor visits, or relaxation. Optional evening dinner and nightlife available.",
+        "After breakfast, enjoy a scenic bicycle ride through rice fields and rural villages surrounding Hoi An. Next, experience an exciting basket boat ride through coconut groves, followed by a local cooking demonstration. We then enjoy lunch before a free afternoon for shopping, tailor visits, or relaxation. Optional evening dinner and nightlife available.",
       meals: "Lunch",
-      highlights: "Bicycle tour, basket boating",
+      highlights: "Bicycle tour, basket boating, cooking demonstration",
       accommodation: { name: "Thanh Binh Riverside or similar" },
     },
     {
@@ -234,7 +234,6 @@ export const vietnamData = {
         { text: "Ha Long Bay overnight cruise" },
         { text: "Kayaking experience in Ha Long Bay" },
         { text: "Cave exploration in Ha Long Bay" },
-        { text: "Vietnamese cooking class on the cruise" },
         { text: "Visit to floating oyster farms" },
         { text: "Hanoi Old Quarter walking tour" },
         { text: "Egg coffee experience" },
@@ -253,8 +252,8 @@ export const vietnamData = {
   ],
   faqs: [
     {
-      question: "Which airport should I fly into?",
-      answer: "Fly into Noi Bai International Airport (HAN) in Hanoi.",
+      question: "Which airports should I fly into and out of?",
+      answer: "Fly into Noi Bai International Airport (HAN) in Hanoi and fly out of Da Nang International Airport (DAD).",
     },
     {
       question: "What is the local currency?",

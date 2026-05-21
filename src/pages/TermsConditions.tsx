@@ -10,7 +10,7 @@ const TERMS_SECTIONS = [
     title: "1. Parties, Contract & Acceptance",
     type: "paragraphs",
     content: [
-      "These Terms & Conditions apply to all tours marketed under the Texas Ladies brand and operated by Imagine Beyond Travel / IBT Tours (\"IBT\"). Texas Ladies acts solely as a brand, community host, and promotional partner. IBT Tours (Imagine Beyond Travel) is the tour operator, merchant of record, and sole contracting party.",
+      "These Terms & Conditions apply to all tours operated by Imagine Beyond Travel / IBT Tours (\"IBT\"). IBT Tours (Imagine Beyond Travel) is the tour operator, merchant of record, and sole contracting party.",
       "By booking a tour, you enter into a legally binding contract with IBT Tours. Payment of any booking fee, deposit, or balance confirms you have read, understood, and agreed to these Terms & Conditions in full.",
       "Only these Terms & Conditions, your booking confirmation, and the published tour inclusions/exclusions form part of your contract. Social media posts, community content, or verbal statements do not form part of the contract unless confirmed in writing by IBT.",
     ],
@@ -139,7 +139,7 @@ const TERMS_SECTIONS = [
     title: "15. Governing Law & Jurisdiction",
     content: [
       "These Terms & Conditions are governed by the laws of the State of Colorado, USA.",
-      "Any disputes shall be subject to the exclusive jurisdiction of Texas courts.",
+      "Any disputes shall be subject to the exclusive jurisdiction of the courts of Colorado, USA.",
     ],
   },
   {
@@ -163,7 +163,7 @@ const TermsConditions = React.memo(() => {
               <Scale className="w-12 h-12 text-primary" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Texas Ladies – Terms & Conditions</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Terms & Conditions</h1>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
             Updated 2026 · Last Updated: January 2026
           </p>
@@ -176,7 +176,7 @@ const TermsConditions = React.memo(() => {
           <div className="bg-card border rounded-lg p-8 flex gap-3">
             <AlertCircle className="w-6 h-6 text-primary mt-1" />
             <p className="text-muted-foreground leading-relaxed">
-              These Terms & Conditions apply to all Texas Ladies tours operated by IBT Tours (Imagine Beyond Travel).
+              These Terms & Conditions apply to all tours operated by IBT Tours (Imagine Beyond Travel).
               Please read carefully before booking. Deposits and balance payments are strictly non-refundable.
             </p>
           </div>
