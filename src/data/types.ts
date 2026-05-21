@@ -24,6 +24,7 @@ export interface Accommodation {
 }
 
 export interface Transportation {
+  mode?: string;
   from: string;
   to: string;
   duration: string;

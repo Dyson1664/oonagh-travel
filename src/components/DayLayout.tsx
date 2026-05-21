@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useState } from "react";
-import { Car, Ship, Bus, Train, Plane } from "lucide-react";
+import { Car, Ship, Bus, Train, Plane, MapPin, Home, UtensilsCrossed, Sparkles } from "lucide-react";
 import srilankaColomboDayImage from "@/assets/srilanka-colombo.jpg";
 import {
   Carousel,
@@ -19,6 +19,7 @@ interface Accommodation {
 }
 
 interface Transportation {
+  mode?: string;
   from: string;
   to: string;
   duration: string;
@@ -77,6 +78,11 @@ export const DayLayout = memo(({
       api.scrollTo(nextIndex);
     }
   }, [api, current, carouselImages.length]);
+
+  const transportMode = transportation?.mode?.toLowerCase() || "train";
+  const getTransportIconClass = (mode: string) =>
+    transportMode === mode ? "w-8 h-8 text-primary" : "w-8 h-8 text-muted-foreground/40";
+
   return (
     <div className="bg-background">
       {/* Hero Image */}
@@ -113,7 +119,7 @@ export const DayLayout = memo(({
         <div className="flex flex-col space-y-3 md:grid md:grid-cols-2 md:gap-6 md:space-y-0 max-w-4xl">
           {/* Row 1 on desktop */}
           <div className="flex items-start gap-3">
-            <span className="text-lg">📍</span>
+            <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
             <div>
               <span className="text-sm font-medium text-foreground">Location: </span>
               <span className="text-sm text-muted-foreground">{location}</span>
@@ -121,7 +127,7 @@ export const DayLayout = memo(({
           </div>
           {accommodation && (
             <div className="flex items-start gap-3">
-              <span className="text-lg">🏠</span>
+              <Home className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
               <div>
                 <span className="text-sm font-medium text-foreground">Where we stay: </span>
                 <span className="text-sm text-muted-foreground">{accommodation.name}</span>
@@ -131,7 +137,7 @@ export const DayLayout = memo(({
           {/* Row 2 on desktop */}
           {meals && (
             <div className="flex items-start gap-3">
-              <span className="text-lg">🍽️</span>
+              <UtensilsCrossed className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
               <div>
                 <span className="text-sm font-medium text-foreground">Included meals: </span>
                 <span className="text-sm text-muted-foreground">{meals}</span>
@@ -140,7 +146,7 @@ export const DayLayout = memo(({
           )}
           {highlights && (
             <div className="flex items-start gap-3">
-              <span className="text-lg">🙌🏼</span>
+              <Sparkles className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
               <div>
                 <span className="text-sm font-medium text-foreground">Key highlights: </span>
                 <span className="text-sm text-muted-foreground">{highlights}</span>
@@ -195,13 +201,13 @@ export const DayLayout = memo(({
           <div className="px-4 pb-10 md:px-10 bg-background">
             <h4 className="text-lg font-semibold text-foreground mb-4">Transportation</h4>
             <div className="space-y-4">
-              {/* Transportation Icons (Train is highlighted) */}
+              {/* Transportation Icons */}
               <div className="flex justify-center gap-4 mb-6">
-                <Car className="w-8 h-8 text-muted-foreground/40" />
-                <Ship className="w-8 h-8 text-muted-foreground/40" />
-                <Bus className="w-8 h-8 text-muted-foreground/40" />
-                <Train className="w-8 h-8 text-primary" />
-                <Plane className="w-8 h-8 text-muted-foreground/40" />
+                <Car className={getTransportIconClass("car")} />
+                <Ship className={getTransportIconClass("ship")} />
+                <Bus className={getTransportIconClass("bus")} />
+                <Train className={getTransportIconClass("train")} />
+                <Plane className={getTransportIconClass("plane")} />
               </div>
             
             {/* Route Line */}

@@ -92,6 +92,7 @@ interface CountryData {
   price?: string;
   priceOriginal?: string;
   priceNote?: string;
+  ctaLabel?: string;
   soldOut?: boolean;
   startDate?: string;
   overviewGallery?: string[];
@@ -952,7 +953,7 @@ const AboutSection = memo(({ data }: { data: CountryData }) => {
       >
         {/* Category Tags - centered at top */}
         {data.tags && data.tags.length > 0 && (
-          <div className="mb-6">
+          <div className="mb-6 md:hidden">
             <CategoryTags tags={data.tags} />
           </div>
         )}
@@ -1060,6 +1061,13 @@ const WhatsIncludedHighlights = memo(
       }
     }, []);
 
+    const desktopGridClass =
+      highlights.length === 5
+        ? "md:grid-cols-5"
+        : highlights.length === 4
+          ? "md:grid-cols-4"
+          : "md:grid-cols-6";
+
     return (
       <div
         className="bg-white md:bg-transparent
@@ -1086,7 +1094,7 @@ const WhatsIncludedHighlights = memo(
               <h2 className="text-3xl md:text-4xl font-bold text-primary">WHAT'S INCLUDED</h2>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+            <div className={`grid grid-cols-2 ${desktopGridClass} gap-4`}>
               {highlights.map((highlight, index) => {
                 const IconComponent = highlight.icon;
                 return (
@@ -1242,7 +1250,7 @@ const StickyBookingCard = memo(({ data }: { data: CountryData }) => {
                 size="default"
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold"
               >
-                RESERVE NOW $650
+                {data.ctaLabel || "RESERVE NOW $650"}
               </Button>
             </a>
           )}
@@ -1669,7 +1677,7 @@ export const ItineraryTemplate = memo(
             size="default"
             className="h-9 w-full rounded-full bg-primary px-3 text-[11px] font-semibold tracking-[0.08em] text-primary-foreground hover:bg-primary/90"
           >
-            RESERVE NOW $650
+            {data.ctaLabel || "RESERVE NOW $650"}
           </Button>
         </a>
       );

@@ -1,15 +1,14 @@
 // Import all destination hero images
-import japanHeroImage from "@/assets/japan-hero.jpg";
 import indiaHeroImage from "@/assets/india-hero.jpg";
 import bhutanHeroImage from "@/assets/bhutan-hero.jpg";
 import colombiaHeroImage from "@/assets/colombia/colombia-hero.jpg";
-import vietnamHeroImage from "@/assets/vietnam-hero.jpg";
+import vietnamHeroImage from "@/assets/vn/vietnam-hero.webp";
 import thailandHeroImage from "@/assets/thailand-hero.jpg";
 import srilankaHeroImage from "@/assets/srilanka-hero.jpg";
 import philippinesHeroImage from "@/assets/philippines-hero.jpg";
 
 // Import country-specific itinerary data
-import { japanData } from "@/data/countries/japan";
+import { vietnamData } from "@/data/countries/vietnam";
 import { thailandData } from "@/data/countries/thailand";
 import { philippinesData } from "@/data/countries/philippines";
 import { srilankaData } from "@/data/countries/srilanka";
@@ -20,24 +19,6 @@ import { DestinationData, ItineraryData } from "@/data/types";
 export type { Trip, DestinationData, ItineraryData } from "@/data/types";
 
 export const destinationsData: Record<string, DestinationData> = {
-  japan: {
-    country: "Japan",
-    heroImage: japanHeroImage,
-    heroSubtitle: "Experience the fascinating blend of ancient traditions and modern innovation",
-    trips: [
-      {
-        id: "japan-journey",
-        slug: "japan",
-        title: "Best of Japan",
-        duration: "10 days",
-        description: "Discover the perfect harmony of ancient traditions and cutting-edge modernity",
-        image: japanHeroImage,
-        price: "From $2,395 (first 6 bookings), then $2,495",
-        route: "/japan-itinerary"
-      }
-    ],
-    itinerary: japanData
-  },
   india: {
     country: "India",
     heroImage: indiaHeroImage,
@@ -89,18 +70,20 @@ export const destinationsData: Record<string, DestinationData> = {
   vietnam: {
     country: "Vietnam",
     heroImage: vietnamHeroImage,
-    heroSubtitle: "Discover the beauty of Vietnam from Ha Long Bay to bustling Saigon",
+    heroSubtitle: "Explore Hanoi, Ha Long Bay, and lantern-lit Hoi An on an 8-day escape",
     trips: [
       {
-        id: "vietnam-explorer",
-        title: "Vietnam Explorer",
-        duration: "9 days",
-        description: "Journey through stunning landscapes, vibrant cities, and rich cultural heritage of Vietnam",
+        id: "vietnam-emerald-escape",
+        slug: "vietnam",
+        title: "Best of Vietnam",
+        duration: "8 days",
+        description: "Journey through Hanoi, Ha Long Bay, and Hoi An with culture, scenery, food, and nightlife",
         image: vietnamHeroImage,
-        price: "From $1,699",
+        price: "TBD",
         route: "/vietnam-itinerary"
       }
-    ]
+    ],
+    itinerary: vietnamData
   },
   thailand: {
     country: "Thailand",

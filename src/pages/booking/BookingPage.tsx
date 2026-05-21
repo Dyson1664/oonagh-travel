@@ -40,8 +40,8 @@ const PAYMENTS_ENABLED = true;
 /**
  * ✅ Option 1: Send user to Shopify product page (no variant IDs needed).
  * Your Shopify product handle is the part after /products/
- * Example: https://tbff.imaginebeyondtravel.com/products/japan-2027-deposit
- * Handle = japan-2027-deposit
+ * Example: https://tbff.imaginebeyondtravel.com/products/vietnam-deposit
+ * Handle = vietnam-deposit
  */
 const BOOKING_CONFIG: Record<
   string,
@@ -53,10 +53,9 @@ const BOOKING_CONFIG: Record<
     shopifyDomain: string;
   }
 > = {
-  japan: {
-    countryName: "Japan",
-    productHandle: "japan-2027-deposit", // <-- CHANGE if your handle is different eb:45272110235827 Continue save $100 normal price: 45287018856627
-    variantId: "45287018856627", // <-- REQUIRED to skip product page and go straight to checkout
+  vietnam: {
+    countryName: "Vietnam",
+    productHandle: "vietnam-deposit",
     requiresPassport: false,
     shopifyDomain: "tbff.imaginebeyondtravel.com",
   },
@@ -111,7 +110,7 @@ const baseSchema = z.object({
 });
 
 /**
- * ✅ Passport schema (not used for Japan currently, but kept so you can re-enable easily)
+ * Passport schema kept so it can be re-enabled when needed.
  */
 const passportSchema = z.object({
   passportFirstNameGivenName: z.string().trim().min(1).max(100),
@@ -222,7 +221,7 @@ export default function BookingPage2() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Only support Japan (remove other trips)
+  // Only support Vietnam.
   const config = slug ? BOOKING_CONFIG[slug] : undefined;
 
   const schema = useMemo(() => {

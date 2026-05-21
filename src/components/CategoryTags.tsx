@@ -1,7 +1,8 @@
 import { memo } from "react";
 
 export interface CategoryTag {
-  emoji: string;
+  emoji?: string;
+  icon?: React.ComponentType<{ className?: string }>;
   label: string;
 }
 
@@ -19,7 +20,11 @@ export const CategoryTags = memo(({ tags }: CategoryTagsProps) => {
           key={index}
           className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full"
         >
-          <span className="text-lg">{tag.emoji}</span>
+          {tag.icon ? (
+            <tag.icon className="h-4 w-4 text-primary" />
+          ) : (
+            <span className="text-lg">{tag.emoji}</span>
+          )}
           <span className="text-sm font-semibold text-primary">{tag.label}</span>
         </div>
       ))}
