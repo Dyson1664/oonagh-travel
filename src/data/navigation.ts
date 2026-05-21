@@ -17,21 +17,9 @@ export interface NavigationDestination {
 // Extract trips data to module level - prevents recreation on every render
 export const NAVIGATION_TRIPS: readonly NavigationTrip[] = [
   { title: "Best of Vietnam", duration: "8 Days", location: "Vietnam", link: "/vietnam-itinerary" },
-  { title: "India Journey", duration: "14 Days", location: "India", link: "/india-itinerary" },
-  { title: "Philippines Paradise", duration: "10 Days", location: "Philippines", link: "/philippines-itinerary" },
-  { title: "Sri Lanka Explorer", duration: "11 Days", location: "Sri Lanka", link: "/srilanka-itinerary" },
-  { title: "Colombia Adventure", duration: "7 Days", location: "Colombia", link: "/colombia-itinerary" },
-  { title: "Thailand Discovery", duration: "Coming Soon", location: "Thailand", link: "#" },
-  //{ title: "Bhutan Monastery Trek", duration: "9 Days", location: "Bhutan", link: "/bhutan-itinerary" },
 ] as const;
 
 // Extract destinations data to module level
 export const NAVIGATION_DESTINATIONS: readonly NavigationDestination[] = [
   { city: "Vietnam", country: "Asia", description: "Hanoi, Ha Long Bay & Hoi An", link: "/vietnam-itinerary" },
-  { city: "Thailand", country: "Asia", description: "Temples, beaches & culture", link: "/thailand" },
-  { city: "Sri Lanka", country: "Asia", description: "Pearl of the Indian Ocean", link: "/srilanka" },
-  { city: "Philippines", country: "Asia", description: "Tropical islands paradise", link: "/philippines" },
-  //{ city: "Colombia", country: "South America", description: "Coffee culture & vibrant cities", link: "/colombia" },
-  { city: "India", country: "Asia", description: "Rich heritage & diverse culture", link: "/india" },
-  //{ city: "Bhutan", country: "Asia", description: "Land of the Thunder Dragon", link: "/bhutan" },
 ] as const;

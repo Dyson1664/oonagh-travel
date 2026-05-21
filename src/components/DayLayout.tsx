@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useState } from "react";
 import { Car, Ship, Bus, Train, Plane, MapPin, Home, UtensilsCrossed, Sparkles } from "lucide-react";
-import srilankaColomboDayImage from "@/assets/srilanka-colombo.jpg";
 import {
   Carousel,
   CarouselContent,

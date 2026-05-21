@@ -114,7 +114,6 @@ const TBFFFooter = () => {
             <h4 className="font-semibold mb-6 text-primary">Trips</h4>
             <div className="space-y-3 text-sm">
               {NAVIGATION_TRIPS
-                .filter((trip) => !['Thailand', 'Vietnam'].some(name => trip.location.includes(name)))
                 .map((trip) => (
                   <Link 
                     key={trip.title}
