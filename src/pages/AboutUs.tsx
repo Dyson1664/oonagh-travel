@@ -3,14 +3,13 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/common/Footer";
 import { HeroSection } from "@/components/common/HeroSection";
 
-import landingHero from "@/assets/landing-hero.jpg";
-import aboutus1 from "@/assets/about-us-1.jpeg";
-import aboutus2 from "@/assets/about-us-2.jpeg";
+import landingHero from "@/assets/landing-hero.webp";
+import aboutus1 from "@/assets/about-us-1.webp";
+import aboutus2 from "@/assets/about-us-2.webp";
 
 // NEW: team photos (place these files in /src/assets/)
-import aboutusDarrin from "@/assets/darrin5.png";
-//import aboutusDave from "@/assets/dave.jpg";
-import aboutusDave from "@/assets/dave8.png";
+import aboutusDarrin from "@/assets/darrin5.webp";
+import aboutusDave from "@/assets/dave8.webp";
 
 
 // Founders data

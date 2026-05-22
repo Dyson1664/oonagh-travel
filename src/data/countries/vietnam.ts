@@ -1,22 +1,22 @@
 import vietnamHero from "@/assets/vn/vietnam-hero.webp";
 import vnBasketBoat from "@/assets/vn/vn-basketboat.webp";
-import vnBoatCruise from "@/assets/vn/boat_cruise.jpg";
+import vnBoatCruise from "@/assets/vn/boat_cruise.webp";
 import vnBikeRide from "@/assets/vn/vn-bike-ride.webp";
 import vnFarwell from "@/assets/vn/vn-farwell.webp";
-import halongBayDay3 from "@/assets/vn/halongbay.jpg";
+import halongBayDay3 from "@/assets/vn/halongbay.webp";
 import vnHalongBay from "@/assets/vn/vn-halongbay.webp";
 import vnHanoi1 from "@/assets/vn/vn-hanoi1.webp";
 import vnHanoi2 from "@/assets/vn/vn-Hanoi2.webp";
-import vnHanoiTrainStreet from "@/assets/vn/train street.jpg";
+import vnHanoiTrainStreet from "@/assets/vn/train street.webp";
 import vnHoian from "@/assets/vn/vn-hoian.webp";
 import vnHoiAnDay4 from "@/assets/vn/vn-hoian-day4.webp";
 import vnLanternDesktop from "@/assets/vn/vn-lantern-desktop.webp";
 import vnLantern2 from "@/assets/vn/vn-lantern2.webp";
 import vietnamVideo from "@/assets/vn/vietnam-video.mp4";
-import hanoiHotel from "@/assets/vn/Hanoi_hotel.jpg";
-import cruiseHotel from "@/assets/vn/Cruise_hotel.jpg";
-import hoiAnHotel1 from "@/assets/vn/hoi_an_hotel_1.jpg";
-import hoiAnHotel2 from "@/assets/vn/Hoi_an_hotel_2.jpg";
+import hanoiHotel from "@/assets/vn/Hanoi_hotel.webp";
+import cruiseHotel from "@/assets/vn/Cruise_hotel.webp";
+import hoiAnHotel1 from "@/assets/vn/hoi_an_hotel_1.webp";
+import hoiAnHotel2 from "@/assets/vn/Hoi_an_hotel_2.webp";
 import { Home, Zap, Plane, Users, UtensilsCrossed } from "lucide-react";
 
 export const vietnamData = {
@@ -48,8 +48,8 @@ export const vietnamData = {
     { emoji: "🏖️", label: "Beach" },
   ],
   aboutDescription: [
-    "Discover the best of Vietnam on this 8-day journey through Hanoi, Ha Long Bay, and Hoi An. From the energy of the capital to the emerald waters of Ha Long Bay and the lantern-lit charm of Hoi An, this itinerary blends culture, scenery, food, and unforgettable group experiences into one seamless escape.",
-    "Cruise past towering limestone karsts, kayak through hidden corners of the bay, cycle through rice fields, drift by basket boat through coconut groves, and learn the flavors of Vietnam in a hands-on cooking class. Balanced with free time and nightlife, this trip is designed to give you both iconic highlights and space to enjoy Vietnam at your own pace.",
+    "Join Oonagh in Vietnam for an unforgettable 8-day adventure through some of the country's most iconic destinations: Hanoi, Ha Long Bay, and Hoi An. We'll dive into the energy of Hanoi, cruise through the emerald waters of Ha Long Bay, and soak up the lantern-lit charm of Hoi An, blending culture, scenery, food, and group experiences along the way.",
+    "Expect limestone cliffs, hidden bays, kayaking, rice fields, basket boats, local cooking, free time, nightlife, and plenty of moments to explore at your own pace. This trip is the perfect mix of bucket-list highlights and relaxed group travel, designed for anyone who wants to experience the best of Vietnam without overthinking the planning.",
   ],
   aboutImages: [vietnamHero, vietnamHero],
   highlights: [
