@@ -56,6 +56,7 @@ const BOOKING_CONFIG: Record<
   vietnam: {
     countryName: "Vietnam",
     productHandle: "vietnam-deposit",
+    variantId: "45526423830707",
     requiresPassport: false,
     shopifyDomain: "tbff.imaginebeyondtravel.com",
   },
@@ -292,7 +293,7 @@ export default function BookingPage2() {
       "Number of Guests": String(data.guestCount ?? 1),
       "Room Type":
         data.roomType === "single_upgrade"
-          ? "Single Room Upgrade (+$X USD)"
+          ? "Single Room Upgrade (+$395 USD)"
           : "Standard Twin Room (no extra charge)",
       "Terms Accepted": "Yes",
     };
@@ -364,10 +365,10 @@ export default function BookingPage2() {
                     Payment Plan
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                    Secure your spot with a $650 deposit, then complete your
-                    remaining balance in 2 installments: one in August 2026, and
-                    a final payment that must be made 100 days before the trip
-                    start date.
+                    Secure your spot with a $500 deposit, then complete your
+                    remaining balance in 2 installments: a first balance payment
+                    of $600 USD in September, then the final balance payment in
+                    January.
                   </p>
                 </div>
 
@@ -485,7 +486,7 @@ export default function BookingPage2() {
                               Standard twin room (no extra charge)
                             </SelectItem>
                             <SelectItem value="single_upgrade">
-                              Single room upgrade (+$735 USD)
+                              Single room upgrade (+$395 USD)
                             </SelectItem>
                           </SelectContent>
                         </Select>

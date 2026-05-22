@@ -4,6 +4,8 @@ import { ItineraryTemplate } from "@/components/ItineraryTemplate";
 import { vietnamData } from "@/data/countries/vietnam";
 
 const VietnamDesktopHero = () => {
+  const bookingUrl = vietnamData.slug ? `/#/booking/${vietnamData.slug}` : "#";
+
   return (
     <section className="hidden w-full px-5 py-5 md:block">
       <div className="mx-auto w-full max-w-[1420px] md:w-[94%] md:px-6 lg:w-[92%] lg:px-12 xl:w-[90%]">
@@ -49,15 +51,25 @@ const VietnamDesktopHero = () => {
 
           <div className="min-w-[220px] pt-1 text-right">
             <p className="text-lg text-slate-700">
-              From <span className="text-3xl font-extrabold text-slate-900 lg:text-4xl">{vietnamData.price}</span>
+              From{" "}
+              {vietnamData.priceOriginal && (
+                <span className="mr-2 text-lg font-semibold text-slate-500 line-through">
+                  {vietnamData.priceOriginal}
+                </span>
+              )}
+              <span className="text-3xl font-extrabold text-slate-900 lg:text-4xl">{vietnamData.price}</span>
             </p>
-            <button
-              type="button"
-              className="mt-2 rounded-full bg-[#0fc2bf] px-5 py-2 text-base font-bold text-white"
-              disabled
-            >
-              {vietnamData.ctaLabel}
-            </button>
+            {vietnamData.priceNote && (
+              <p className="text-xs font-semibold text-slate-600">{vietnamData.priceNote}</p>
+            )}
+            <a href={bookingUrl} className="inline-flex">
+              <button
+                type="button"
+                className="mt-2 rounded-full bg-[#0fc2bf] px-5 py-2 text-base font-bold text-white transition hover:brightness-95"
+              >
+                {vietnamData.ctaLabel}
+              </button>
+            </a>
           </div>
         </div>
       </div>

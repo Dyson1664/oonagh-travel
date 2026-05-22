@@ -18,7 +18,7 @@ export const destinationsData: Record<string, DestinationData> = {
         duration: "8 days",
         description: "Journey through Hanoi, Ha Long Bay, and Hoi An with culture, scenery, food, and nightlife",
         image: vietnamHeroImage,
-        price: "TBD",
+        price: "$1,795",
         route: "/vietnam-itinerary"
       }
     ],

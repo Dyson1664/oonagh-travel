@@ -25,14 +25,18 @@ import { getPayUrlBySlug } from "@/data/payUrls";
 const getBookingUrlBySlug = (slug?: string) => (slug ? `/#/booking/${slug}` : "#");
 
 const BookNowButton = memo(({ tripSlug }: { tripSlug?: string }) => {
+  const bookingUrl = getBookingUrlBySlug(tripSlug);
+
   return (
-    <Button
-      size="lg"
-      className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold cursor-not-allowed disabled:opacity-100"
-      disabled
-    >
-      Book Now
-    </Button>
+    <a href={bookingUrl} className="inline-block">
+      <Button
+        size="lg"
+        className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold"
+        disabled={!tripSlug}
+      >
+        Book Now
+      </Button>
+    </a>
   );
 });
 
@@ -1241,13 +1245,14 @@ const StickyBookingCard = memo(({ data }: { data: CountryData }) => {
               </span>
             </Button>
           ) : (
-            <Button
-              size="default"
-              className="w-full bg-primary text-primary-foreground rounded-xl font-semibold cursor-not-allowed disabled:opacity-100"
-              disabled
-            >
-              {data.ctaLabel || "RESERVE NOW $650"}
-            </Button>
+            <a href={bookingUrl} className="block">
+              <Button
+                size="default"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-base font-semibold"
+              >
+                {data.ctaLabel || "RESERVE NOW $650"}
+              </Button>
+            </a>
           )}
 
 
@@ -1667,13 +1672,14 @@ export const ItineraryTemplate = memo(
       }
 
       return (
-        <Button
-          size="default"
-          className="h-9 w-[56%] flex-shrink-0 rounded-full bg-primary px-3 text-[11px] font-semibold tracking-[0.08em] text-primary-foreground cursor-not-allowed disabled:opacity-100"
-          disabled
-        >
-          {data.ctaLabel || "RESERVE NOW $650"}
-        </Button>
+        <a href={bookingUrl} className="flex w-[56%] flex-shrink-0">
+          <Button
+            size="default"
+            className="h-9 w-full rounded-full bg-primary px-3 text-[11px] font-semibold tracking-[0.08em] text-primary-foreground hover:bg-primary/90"
+          >
+            {data.ctaLabel || "RESERVE NOW $650"}
+          </Button>
+        </a>
       );
     })()}
   </div>

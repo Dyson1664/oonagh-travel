@@ -3,6 +3,7 @@ import vnBasketBoat from "@/assets/vn/vn-basketboat.webp";
 import vnBoatCruise from "@/assets/vn/boat_cruise.jpg";
 import vnBikeRide from "@/assets/vn/vn-bike-ride.webp";
 import vnFarwell from "@/assets/vn/vn-farwell.webp";
+import halongBayDay3 from "@/assets/vn/halongbay.jpg";
 import vnHalongBay from "@/assets/vn/vn-halongbay.webp";
 import vnHanoi1 from "@/assets/vn/vn-hanoi1.webp";
 import vnHanoi2 from "@/assets/vn/vn-Hanoi2.webp";
@@ -25,7 +26,9 @@ export const vietnamData = {
   subtitle: "An 8-day Vietnam journey through Hanoi, Ha Long Bay, and Hoi An, blending culture, scenery, food, and nightlife.",
   location: "Vietnam",
   duration: "8 days",
-  price: "TBD",
+  price: "$1,795",
+  priceOriginal: "$1,895",
+  priceNote: "First 6 people save $100 USD",
   ctaLabel: "Reserve Now $500",
   heroImage: vietnamHero,
   desktopHeroVideo: vietnamVideo,
@@ -146,7 +149,7 @@ export const vietnamData = {
       day: 3,
       title: "Ha Long Bay to Hanoi",
       location: "Ha Long Bay / Hanoi, Vietnam",
-      heroImage: vnHanoi2,
+      heroImage: halongBayDay3,
       description:
         "Wake up to a peaceful sunrise over the bay and enjoy breakfast onboard. We visit floating oyster farms before cruising back to port. After a final lunch onboard, we transfer back to Hanoi. The evening is free to relax or join an optional group dinner.",
       meals: "Breakfast, Lunch",
@@ -213,9 +216,9 @@ export const vietnamData = {
   },
   included: [
     {
-      title: "Transport & Transfers",
+      title: "Private Transport & Transfers",
       items: [
-        { text: "Airport pick-up and airport drop-off" },
+        { text: "Private airport pick-up and airport drop-off" },
         { text: "All ground transportation throughout the trip" },
         { text: "Domestic flight from Hanoi to Hoi An" },
       ],
