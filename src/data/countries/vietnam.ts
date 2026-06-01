@@ -1,4 +1,6 @@
 import vietnamHero from "@/assets/vn/vietnam-hero.webp";
+import blueberryMobileHero from "@/assets/vn/blueberry.webp";
+import blueberriesDesktopImage from "@/assets/vn/blueberries.webp";
 import vnBasketBoat from "@/assets/vn/vn-basketboat.webp";
 import vnBoatCruise from "@/assets/vn/boat_cruise.webp";
 import vnBikeRide from "@/assets/vn/vn-bike-ride.webp";
@@ -31,14 +33,16 @@ export const vietnamData = {
   priceNote: "First 6 people save $100 USD",
   ctaLabel: "Reserve Now $500",
   heroImage: vietnamHero,
+  mobileHeroImage: blueberryMobileHero,
   desktopHeroVideo: vietnamVideo,
   desktopHeroPosterImage: vietnamHero,
   desktopTopMiddleImage: vnHalongBay,
   desktopTopRightImage: vnLanternDesktop,
-  desktopBottomLeftImage: vnLantern2,
-  desktopBottomMiddleImage: vnBikeRide,
-  desktopBottomRightImage: vnBasketBoat,
-  desktopBottomRightObjectPosition: "50% 78%",
+  desktopBottomLeftImage: blueberryMobileHero,
+  desktopBottomMiddleImage: vnHoian,
+  desktopBottomMiddleObjectPosition: "50% 50%",
+  desktopBottomRightImage: blueberriesDesktopImage,
+  desktopBottomRightObjectPosition: "50% 70%",
   hideSummary: true,
   route: ["Hanoi", "Ha Long Bay", "Hoi An"],
   tags: [
@@ -268,3 +272,12 @@ export const vietnamData = {
     },
   ],
 };
+
+
+
+
+
+
+
+
+

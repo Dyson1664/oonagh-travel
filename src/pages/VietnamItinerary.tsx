@@ -88,7 +88,7 @@ const VietnamDesktopHero = () => {
           />
           <img
             src={vietnamData.desktopTopMiddleImage}
-            alt="Ha Long Bay in Vietnam"
+            alt="Vietnam group travel moment"
             className="col-span-5 h-full w-full object-cover"
           />
           <img
@@ -105,6 +105,7 @@ const VietnamDesktopHero = () => {
             src={vietnamData.desktopBottomMiddleImage}
             alt="Cycling through Vietnam countryside"
             className="col-span-3 h-full w-full object-cover"
+            style={{ objectPosition: vietnamData.desktopBottomMiddleObjectPosition }}
           />
           <img
             src={vietnamData.desktopBottomRightImage}
@@ -133,3 +134,5 @@ const VietnamItinerary = () => {
 };
 
 export default VietnamItinerary;
+
+

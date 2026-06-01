@@ -89,6 +89,7 @@ interface CountryData {
   location: string;
   duration: string;
   heroImage: string;
+  mobileHeroImage?: string;
   price?: string;
   priceOriginal?: string;
   priceNote?: string;
@@ -1405,7 +1406,7 @@ export const ItineraryTemplate = memo(
           {/* Mobile: Show only main image */}
           <div className="md:hidden relative w-full h-full">
             <img
-              src={data.heroImage}
+              src={data.mobileHeroImage || data.heroImage}
               alt={`${data.title} hero`}
               className="absolute inset-0 h-full w-full object-cover"
               loading="eager"
@@ -1695,3 +1696,5 @@ export const ItineraryTemplate = memo(
 );
 
 export default ItineraryTemplate;
+
+
