@@ -1246,14 +1246,19 @@ const StickyBookingCard = memo(({ data }: { data: CountryData }) => {
               </span>
             </Button>
           ) : (
-            <a href={bookingUrl} className="block">
-              <Button
-                size="default"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-base font-semibold"
-              >
-                {data.ctaLabel || "RESERVE NOW $650"}
-              </Button>
-            </a>
+            <div className="space-y-1">
+              <a href={bookingUrl} className="block">
+                <Button
+                  size="default"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-base font-semibold"
+                >
+                  {data.ctaLabel || "RESERVE NOW $650"}
+                </Button>
+              </a>
+              <p className="text-center text-xs font-medium text-muted-foreground">
+                Deposit is non-refundable
+              </p>
+            </div>
           )}
 
 
@@ -1416,13 +1421,15 @@ export const ItineraryTemplate = memo(
             {/* Tour Start Date Badge - Mobile Only */}
             {(data.slug === "india-journey" ||
               data.slug === "sri-lanka" ||
-              data.slug === "philippines") && (
+              data.slug === "philippines" ||
+              data.slug === "vietnam") && (
               <div className="absolute top-4 right-4 z-10">
                 <div className="bg-primary backdrop-blur-md border border-primary rounded-lg px-3 py-2 shadow-lg">
                   <p className="text-sm font-semibold text-white whitespace-nowrap">
                     {data.slug === "india-journey" && "Tour starts Feb 27th"}
                     {data.slug === "sri-lanka" && "Tour starts April 19th"}
                     {data.slug === "philippines" && "Tour starts May 4th"}
+                    {data.slug === "vietnam" && `Tour starts ${data.startDate}`}
                   </p>
                 </div>
               </div>
@@ -1673,13 +1680,16 @@ export const ItineraryTemplate = memo(
       }
 
       return (
-        <a href={bookingUrl} className="flex w-[56%] flex-shrink-0">
+        <a href={bookingUrl} className="flex w-[56%] flex-shrink-0 flex-col items-center gap-0.5">
           <Button
             size="default"
             className="h-9 w-full rounded-full bg-primary px-3 text-[11px] font-semibold tracking-[0.08em] text-primary-foreground hover:bg-primary/90"
           >
             {data.ctaLabel || "RESERVE NOW $650"}
           </Button>
+          <span className="text-[10px] font-medium leading-none text-muted-foreground">
+            Deposit is non-refundable
+          </span>
         </a>
       );
     })()}

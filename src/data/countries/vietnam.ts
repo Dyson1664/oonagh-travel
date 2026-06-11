@@ -32,6 +32,7 @@ export const vietnamData = {
   priceOriginal: "$1,895",
   priceNote: "First 6 people save $100 USD",
   ctaLabel: "Reserve Now $500",
+  startDate: "April 10th",
   heroImage: vietnamHero,
   mobileHeroImage: blueberryMobileHero,
   desktopHeroVideo: vietnamVideo,

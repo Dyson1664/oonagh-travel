@@ -44,7 +44,7 @@ const VietnamDesktopHero = () => {
               </div>
               <div className="flex items-center gap-2">
                 <CalendarIcon className="h-4 w-4 text-[#0fc2bf] lg:h-5 lg:w-5" />
-                <span className="font-playfair">Vietnam</span>
+                <span className="font-playfair">{vietnamData.startDate}</span>
               </div>
             </div>
           </div>
@@ -70,6 +70,7 @@ const VietnamDesktopHero = () => {
                 {vietnamData.ctaLabel}
               </button>
             </a>
+            <p className="mt-1 text-xs font-medium text-slate-500">Deposit is non-refundable</p>
           </div>
         </div>
       </div>
