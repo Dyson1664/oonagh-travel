@@ -633,7 +633,7 @@ export default function BookingPage2() {
                     ? "Payments Opening Soon"
                     : isSubmitting
                     ? "Redirecting..."
-                    : "Continue Standard Price"}
+                    : "Pay Deposit Now"}
                 </Button>
 
                 {submitError ? (
@@ -660,33 +660,30 @@ export default function BookingPage2() {
       </main>
 
       <Dialog open={acknowledgementOpen} onOpenChange={setAcknowledgementOpen}>
-        <DialogContent className="max-w-md overflow-hidden border-primary/20 p-0">
-          <div className="bg-primary px-6 py-4 text-primary-foreground">
-            <DialogHeader className="space-y-1 text-left">
-              <DialogTitle className="text-xl font-bold">
+        <DialogContent className="max-w-sm overflow-hidden border-primary/20 p-0">
+          <div className="bg-primary px-5 py-3 text-primary-foreground">
+            <DialogHeader className="space-y-0.5 text-left">
+              <DialogTitle className="text-lg font-semibold">
                 Deposit acknowledgement
               </DialogTitle>
-              <DialogDescription className="text-primary-foreground/90">
+              <DialogDescription className="text-sm text-primary-foreground/90">
                 Please confirm before continuing to payment.
               </DialogDescription>
             </DialogHeader>
           </div>
 
-          <div className="space-y-4 px-6 py-5">
+          <div className="space-y-3 px-5 py-4">
             <p className="text-sm leading-relaxed text-foreground">
-              I acknowledge that the $650 USD deposit to secure my spot is
+              I acknowledge that the $500 USD deposit to secure my spot is
               non-refundable.
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              This acknowledgement will be included with your booking details at
-              checkout.
             </p>
           </div>
 
-          <DialogFooter className="gap-2 border-t bg-muted/30 px-6 py-4 sm:gap-2">
+          <DialogFooter className="gap-2 border-t bg-muted/30 px-5 py-3 sm:gap-2">
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={() => setAcknowledgementOpen(false)}
               disabled={isSubmitting}
             >
@@ -694,6 +691,7 @@ export default function BookingPage2() {
             </Button>
             <Button
               type="button"
+              size="sm"
               onClick={handleDepositAcknowledgement}
               disabled={isSubmitting}
               className="bg-primary text-primary-foreground hover:bg-primary/90"
