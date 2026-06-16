@@ -110,7 +110,6 @@ const baseSchema = z.object({
   fullName: z.string().trim().min(1, "Full name is required").max(100),
   email: z.string().trim().email("Please enter a valid email address").max(255),
   mobile: z.string().trim().min(1, "Mobile number is required").max(30),
-  instagram: z.string().trim().max(50).optional().or(z.literal("")),
   guestCount: z.coerce.number().int().min(1, "Minimum 1 guest").max(10),
   roomType: z.enum(["standard_twin", "single_upgrade"]),
   termsAccepted: z.literal(true, {
@@ -247,7 +246,6 @@ export default function BookingPage2() {
       fullName: "",
       email: "",
       mobile: "",
-      instagram: "",
       guestCount: 1,
       roomType: "standard_twin",
       termsAccepted: undefined,
@@ -295,7 +293,6 @@ export default function BookingPage2() {
       "Full Name": data.fullName,
       Email: data.email,
       Mobile: data.mobile,
-      Instagram: data.instagram?.trim() ? data.instagram.trim() : "Not provided",
       "Number of Guests": String(data.guestCount ?? 1),
       "Room Type":
         data.roomType === "single_upgrade"
@@ -429,24 +426,6 @@ export default function BookingPage2() {
                         <Input
                           type="tel"
                           placeholder="+1 234 567 8900"
-                          {...field}
-                          className="h-11"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="instagram"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Instagram Handle (Optional)</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="@yourusername"
                           {...field}
                           className="h-11"
                         />
@@ -664,18 +643,21 @@ export default function BookingPage2() {
           <div className="bg-primary px-5 py-3 text-primary-foreground">
             <DialogHeader className="space-y-0.5 text-left">
               <DialogTitle className="text-lg font-semibold">
-                Deposit acknowledgement
+                Deposit Confirmation
               </DialogTitle>
               <DialogDescription className="text-sm text-primary-foreground/90">
-                Please confirm before continuing to payment.
+                Before continuing to payment, please confirm the following:
               </DialogDescription>
             </DialogHeader>
           </div>
 
           <div className="space-y-3 px-5 py-4">
             <p className="text-sm leading-relaxed text-foreground">
-              I acknowledge that the $500 USD deposit to secure my spot is
-              non-refundable.
+              Your $500 USD deposit reserves your place on the trip and will be
+              applied toward your total trip balance.
+            </p>
+            <p className="text-sm leading-relaxed text-foreground">
+              I understand that deposits are non-refundable once paid.
             </p>
           </div>
 
@@ -696,7 +678,7 @@ export default function BookingPage2() {
               disabled={isSubmitting}
               className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
-              Acknowledge & Continue
+              Confirm & Continue to Payment
             </Button>
           </DialogFooter>
         </DialogContent>
