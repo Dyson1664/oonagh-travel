@@ -373,9 +373,10 @@ export default function BookingPage2() {
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                     Secure your spot with a $500 deposit, then complete your
-                    remaining balance in 2 installments: a first balance payment
-                    of $600 USD in September, then the final balance payment in
-                    January.
+                    remaining balance in 4 installments due September 15, 2026;
+                    November 15, 2026; January 15, 2027; and March 1, 2027.
+                    Installment amounts depend on your selected price and
+                    single-room option.
                   </p>
                 </div>
 
