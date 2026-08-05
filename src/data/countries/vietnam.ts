@@ -258,6 +258,35 @@ export const vietnamData = {
       ],
     },
   ],
+  paymentPlanDescription:
+    "Secure your place with a $500 non-refundable deposit and pay the remaining balance in four installments.",
+  paymentPlans: [
+    {
+      title: "Early Bird Price",
+      price: "$1,795",
+      featured: true,
+      payments: [
+        { label: "Deposit at booking", amount: "$500" },
+        { label: "Payment 1 due October 15, 2026", amount: "$324" },
+        { label: "Payment 2 due November 15, 2026", amount: "$324" },
+        { label: "Payment 3 due January 15, 2027", amount: "$324" },
+        { label: "Final payment due February 15, 2027", amount: "$323" },
+      ],
+      note: "Single room: add the $395 supplement to payment 1, making that payment $719 and the trip total $2,190.",
+    },
+    {
+      title: "Standard Price",
+      price: "$1,895",
+      payments: [
+        { label: "Deposit at booking", amount: "$500" },
+        { label: "Payment 1 due October 15, 2026", amount: "$349" },
+        { label: "Payment 2 due November 15, 2026", amount: "$349" },
+        { label: "Payment 3 due January 15, 2027", amount: "$349" },
+        { label: "Final payment due February 15, 2027", amount: "$348" },
+      ],
+      note: "Single room: add the $395 supplement to payment 1, making that payment $744 and the trip total $2,290.",
+    },
+  ],
   faqs: [
     {
       question: "Which airports should I fly into and out of?",

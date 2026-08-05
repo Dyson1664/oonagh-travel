@@ -4,7 +4,7 @@ import { ItineraryTemplate } from "@/components/ItineraryTemplate";
 import { vietnamData } from "@/data/countries/vietnam";
 
 const VietnamDesktopHero = () => {
-  const bookingUrl = vietnamData.slug ? `/#/booking/${vietnamData.slug}` : "#";
+  const bookingUrl = vietnamData.slug ? `/booking/${vietnamData.slug}` : "#";
 
   return (
     <section className="hidden w-full px-5 py-5 md:block">
