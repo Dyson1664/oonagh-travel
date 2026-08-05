@@ -27,14 +27,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -44,39 +36,6 @@ import { cn } from "@/lib/utils";
  * ✅ Toggle payments (set to true when you’re ready to enable Shopify)
  */
 const PAYMENTS_ENABLED = true;
-const SHOW_PAYMENT_PLAN = false;
-
-const VIETNAM_PAYMENT_PLANS = {
-  archivedTwoInstallment: {
-    summary:
-      "Secure your spot with a $500 deposit, then complete your remaining balance in 2 installments: a first balance payment of $600 USD in September, then the final balance payment in January.",
-  },
-  currentFourPayment: {
-    summary:
-      "Secure your spot with a $500 deposit, then complete the remaining balance across 3 balance payments.",
-    payments: [
-      { label: "Deposit", amount: "$500 USD", due: "Due now" },
-      {
-        label: "First balance payment",
-        amount: "$432 USD",
-        due: "October 15",
-      },
-      {
-        label: "Second balance payment",
-        amount: "$432 USD",
-        due: "December 26",
-      },
-      {
-        label: "Final balance payment",
-        amount: "$431 USD",
-        due: "March 6 (5 weeks before departure)",
-      },
-    ],
-  },
-} as const;
-
-const ACTIVE_VIETNAM_PAYMENT_PLAN =
-  VIETNAM_PAYMENT_PLANS.currentFourPayment;
 
 /**
  * ✅ Option 1: Send user to Shopify product page (no variant IDs needed).
@@ -147,6 +106,9 @@ const baseSchema = z.object({
   roomType: z.enum(["standard_twin", "single_upgrade"]),
   termsAccepted: z.literal(true, {
     errorMap: () => ({ message: "You must accept the terms and conditions" }),
+  }),
+  depositNonRefundableAccepted: z.literal(true, {
+    errorMap: () => ({ message: "You must acknowledge the deposit policy" }),
   }),
 });
 
@@ -256,9 +218,6 @@ export default function BookingPage2() {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [acknowledgementOpen, setAcknowledgementOpen] = useState(false);
-  const [pendingBookingData, setPendingBookingData] =
-    useState<BookingFormData | null>(null);
 
 
   useEffect(() => {
@@ -282,6 +241,7 @@ export default function BookingPage2() {
       guestCount: 1,
       roomType: "standard_twin",
       termsAccepted: undefined,
+      depositNonRefundableAccepted: undefined,
 
       passportFirstNameGivenName: "",
       passportSurname: "",
@@ -370,14 +330,7 @@ export default function BookingPage2() {
     }
 
     setSubmitError(null);
-    setPendingBookingData(data);
-    setAcknowledgementOpen(true);
-  };
-
-  const handleDepositAcknowledgement = () => {
-    if (!pendingBookingData) return;
-    setAcknowledgementOpen(false);
-    continueToShopify(pendingBookingData);
+    continueToShopify(data);
   };
 
   const paymentDisabled = !PAYMENTS_ENABLED;
@@ -400,37 +353,6 @@ export default function BookingPage2() {
           <div className="bg-card rounded-xl border border-border p-6 sm:p-8 shadow-sm">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                {SHOW_PAYMENT_PLAN && (
-                  <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
-                    <p className="text-sm font-semibold text-foreground">
-                      Payment Plan
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                      {ACTIVE_VIETNAM_PAYMENT_PLAN.summary}
-                    </p>
-                    <div className="mt-3 overflow-hidden rounded-md border border-primary/10 bg-background/70">
-                      {ACTIVE_VIETNAM_PAYMENT_PLAN.payments.map((payment) => (
-                        <div
-                          key={payment.label}
-                          className="grid grid-cols-[1fr_auto] gap-3 border-b border-primary/10 px-3 py-2 last:border-b-0"
-                        >
-                          <div>
-                            <p className="text-xs font-semibold text-foreground">
-                              {payment.label}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground">
-                              {payment.due}
-                            </p>
-                          </div>
-                          <p className="text-xs font-semibold text-foreground">
-                            {payment.amount}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
                 <FormField
                   control={form.control}
                   name="fullName"
@@ -655,6 +577,27 @@ export default function BookingPage2() {
                   )}
                 />
 
+                <FormField
+                  control={form.control}
+                  name="depositNonRefundableAccepted"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel className="cursor-pointer text-sm font-normal">
+                          I understand that the $500 deposit is non-refundable.
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
                 <Button
                   type="submit"
                   className="w-full h-12 text-base font-semibold mt-6"
@@ -689,52 +632,6 @@ export default function BookingPage2() {
           </div>
         </div>
       </main>
-
-      <Dialog open={acknowledgementOpen} onOpenChange={setAcknowledgementOpen}>
-        <DialogContent className="max-w-sm overflow-hidden border-primary/20 p-0">
-          <div className="bg-primary px-5 py-3 text-primary-foreground">
-            <DialogHeader className="space-y-0.5 text-left">
-              <DialogTitle className="text-lg font-semibold">
-                Deposit Confirmation
-              </DialogTitle>
-              <DialogDescription className="text-sm text-primary-foreground/90">
-                Before continuing to payment, please confirm the following:
-              </DialogDescription>
-            </DialogHeader>
-          </div>
-
-          <div className="space-y-3 px-5 py-4">
-            <p className="text-sm leading-relaxed text-foreground">
-              Your $500 USD deposit reserves your place on the trip and will be
-              applied toward your total trip balance.
-            </p>
-            <p className="text-sm leading-relaxed text-foreground">
-              I understand that deposits are non-refundable once paid.
-            </p>
-          </div>
-
-          <DialogFooter className="gap-2 border-t bg-muted/30 px-5 py-3 sm:gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setAcknowledgementOpen(false)}
-              disabled={isSubmitting}
-            >
-              Go Back
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              onClick={handleDepositAcknowledgement}
-              disabled={isSubmitting}
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              Confirm & Continue to Payment
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       <Footer />
     </div>
