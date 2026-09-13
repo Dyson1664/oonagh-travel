@@ -90,6 +90,19 @@ const paymentTypeOrder: Record<PaymentType, number> = {
   other: 5,
 };
 
+const paymentDueDateCorrections = [
+  {
+    paymentType: 'balance_1' as const,
+    previousDueDate: '2026-09-15',
+    correctedDueDate: '2026-10-15',
+  },
+  {
+    paymentType: 'balance_4' as const,
+    previousDueDate: '2027-03-01',
+    correctedDueDate: '2027-02-15',
+  },
+];
+
 type BookingFormState = {
   id?: string;
   guest_name: string;
@@ -233,7 +246,70 @@ export default function AdminPayments() {
       return;
     }
 
-    setBookings((data ?? []) as BookingWithInstallments[]);
+    const loadedBookings = (data ?? []) as BookingWithInstallments[];
+    const vietnamBookings = loadedBookings.filter(
+      (booking) => booking.trip_slug === PORTAL_TRIP_SLUG
+    );
+    let correctedInstallmentCount = 0;
+
+    for (const correction of paymentDueDateCorrections) {
+      const matchingInstallments = vietnamBookings.flatMap((booking) =>
+        (booking.payment_installments ?? [])
+          .filter(
+            (installment) =>
+              installment.payment_type === correction.paymentType &&
+              installment.due_date === correction.previousDueDate
+          )
+          .map((installment) => ({
+            id: installment.id,
+            guestBookingId: booking.id,
+          }))
+      );
+
+      if (matchingInstallments.length === 0) continue;
+
+      const { error: updateError } = await supabase
+        .from('payment_installments')
+        .update({ due_date: correction.correctedDueDate })
+        .in(
+          'id',
+          matchingInstallments.map((installment) => installment.id)
+        )
+        .in(
+          'guest_booking_id',
+          [...new Set(matchingInstallments.map((installment) => installment.guestBookingId))]
+        )
+        .eq('payment_type', correction.paymentType)
+        .eq('due_date', correction.previousDueDate);
+
+      if (updateError) {
+        setError(`Could not correct the Vietnam payment dates: ${updateError.message}`);
+        return;
+      }
+
+      correctedInstallmentCount += matchingInstallments.length;
+    }
+
+    if (correctedInstallmentCount === 0) {
+      setBookings(loadedBookings);
+      return;
+    }
+
+    const { data: refreshedData, error: refreshError } = await supabase
+      .from('guest_bookings')
+      .select('*, payment_installments(*)')
+      .eq('trip_slug', PORTAL_TRIP_SLUG)
+      .order('created_at', { ascending: false });
+
+    if (refreshError) {
+      setError(refreshError.message);
+      return;
+    }
+
+    setBookings((refreshedData ?? []) as BookingWithInstallments[]);
+    setMessage(
+      `Corrected ${correctedInstallmentCount} Vietnam payment due dates to the current schedule.`
+    );
   };
 
   useEffect(() => {
