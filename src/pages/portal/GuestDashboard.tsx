@@ -47,7 +47,21 @@ function packagePaymentsForBooking(booking: BookingWithInstallments) {
   const template = getPortalPackageTemplate(booking.package_type ?? "");
   const existingPayments = booking.payment_installments ?? [];
 
-  if (existingPayments.length > 0 || !template) return existingPayments;
+  if (!template) return existingPayments;
+
+  if (existingPayments.length > 0) {
+    const templatePaymentsByType = new Map(
+      template.installments.map((payment) => [payment.payment_type, payment])
+    );
+
+    return existingPayments.map((payment) => {
+      const templatePayment = templatePaymentsByType.get(payment.payment_type ?? 'other');
+
+      return templatePayment && payment.payment_type !== 'deposit'
+        ? { ...payment, due_date: templatePayment.due_date }
+        : payment;
+    });
+  }
 
   const normalizedPayments: PaymentInstallment[] = template.installments.map((templatePayment, index) => {
     return {

@@ -52,10 +52,10 @@ const depositInstallment: PaymentInstallmentTemplate = {
 };
 
 const balanceDueDates = [
-  "2026-09-15",
+  "2026-10-15",
   "2026-11-15",
   "2027-01-15",
-  "2027-03-01",
+  "2027-02-15",
 ] as const;
 
 const balances = (
