@@ -56,7 +56,7 @@ const BOOKING_CONFIG: Record<
   vietnam: {
     countryName: "Vietnam",
     productHandle: "vietnam-deposit",
-    variantId: "45526423830707",
+    variantId: "46415811281075",
     requiresPassport: false,
     shopifyDomain: "tbff.imaginebeyondtravel.com",
   },

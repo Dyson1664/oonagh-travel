@@ -65,6 +65,7 @@ interface PaymentPlan {
   title: string;
   price: string;
   featured?: boolean;
+  soldOut?: boolean;
   note?: string;
   payments: Array<{
     label: string;
@@ -1175,11 +1176,15 @@ const PaymentPlansSection = memo(
                     : "border-slate-200/70 bg-white/80"
                 }`}
               >
-                {plan.featured && (
+                {plan.soldOut ? (
+                  <span className="mb-4 inline-flex rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                    Sold out
+                  </span>
+                ) : plan.featured ? (
                   <span className="mb-4 inline-flex rounded-full bg-[#0fc2bf]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#087f7c]">
                     Early Bird
                   </span>
-                )}
+                ) : null}
 
                 <div className="mb-6 flex items-end justify-between gap-4 border-b border-slate-200/60 pb-5">
                   <h4 className="text-xl font-semibold text-foreground">{plan.title}</h4>

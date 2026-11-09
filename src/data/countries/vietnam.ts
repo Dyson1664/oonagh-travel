@@ -28,9 +28,9 @@ export const vietnamData = {
   subtitle: "An 8-day Vietnam journey through Hanoi, Ha Long Bay, and Hoi An, blending culture, scenery, food, and nightlife.",
   location: "Vietnam",
   duration: "8 days",
-  price: "$1,795",
-  priceOriginal: "$1,895",
-  priceNote: "First 6 people save $100 USD",
+  price: "$1,895",
+  priceOriginal: "",
+  priceNote: "",
   ctaLabel: "Reserve Now $500",
   startDate: "April 10th",
   heroImage: vietnamHero,
@@ -264,7 +264,7 @@ export const vietnamData = {
     {
       title: "Early Bird Price",
       price: "$1,795",
-      featured: true,
+      soldOut: true,
       payments: [
         { label: "Deposit at booking", amount: "$500" },
         { label: "Payment 1 due October 15, 2026", amount: "$324" },
