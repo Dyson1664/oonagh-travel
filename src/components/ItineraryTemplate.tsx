@@ -66,6 +66,7 @@ interface PaymentPlan {
   price: string;
   featured?: boolean;
   soldOut?: boolean;
+  badge?: string;
   note?: string;
   payments: Array<{
     label: string;
@@ -105,6 +106,11 @@ interface CountryData {
   price?: string;
   priceOriginal?: string;
   priceNote?: string;
+  promotion?: {
+    label: string;
+    message: string;
+    detail: string;
+  };
   ctaLabel?: string;
   soldOut?: boolean;
   startDate?: string;
@@ -1182,7 +1188,7 @@ const PaymentPlansSection = memo(
                   </span>
                 ) : plan.featured ? (
                   <span className="mb-4 inline-flex rounded-full bg-[#0fc2bf]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#087f7c]">
-                    Early Bird
+                    {plan.badge ?? "Early Bird"}
                   </span>
                 ) : null}
 
@@ -1490,6 +1496,15 @@ export const ItineraryTemplate = memo(
     return (
       <div className={STATIC_STYLES.gradient}>
         <Navbar logoStyle={logoStyle} />
+        {data.promotion && (
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-slate-950 px-4 py-2 text-center text-white">
+            <span className="rounded-full bg-[#0FC2BF] px-3 py-1 text-xs font-bold uppercase tracking-widest text-slate-950">
+              {data.promotion.label}
+            </span>
+            <span className="text-sm font-semibold sm:text-base">{data.promotion.message}</span>
+            <span className="text-xs text-slate-300">{data.promotion.detail}</span>
+          </div>
+        )}
         {desktopHero}
 
         {/* Hero Section (custom) */}

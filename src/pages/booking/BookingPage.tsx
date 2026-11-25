@@ -31,6 +31,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { blackFridayActive, blackFridayVariantId } from "@/data/blackFridayOffer";
 
 /**
  * ✅ Toggle payments (set to true when you’re ready to enable Shopify)
@@ -56,7 +57,7 @@ const BOOKING_CONFIG: Record<
   vietnam: {
     countryName: "Vietnam",
     productHandle: "vietnam-deposit",
-    variantId: "46415811281075",
+    variantId: blackFridayActive ? blackFridayVariantId : "46415811281075",
     requiresPassport: false,
     shopifyDomain: "tbff.imaginebeyondtravel.com",
   },

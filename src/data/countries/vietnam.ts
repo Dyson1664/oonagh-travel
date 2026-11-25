@@ -20,6 +20,14 @@ import cruiseHotel from "@/assets/vn/Cruise_hotel.webp";
 import hoiAnHotel1 from "@/assets/vn/hoi_an_hotel_1.webp";
 import hoiAnHotel2 from "@/assets/vn/Hoi_an_hotel_2.webp";
 import { Home, Zap, Plane, Users, UtensilsCrossed } from "lucide-react";
+import { blackFridayActive, blackFridayDiscount } from "@/data/blackFridayOffer";
+
+const standardPrice = 1895;
+const standardFinalPayment = 348;
+const singleRoomSupplement = 395;
+const discount = blackFridayActive ? blackFridayDiscount : 0;
+const tripPrice = standardPrice - discount;
+const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
 export const vietnamData = {
   id: "vietnam-emerald-escape",
@@ -28,9 +36,16 @@ export const vietnamData = {
   subtitle: "An 8-day Vietnam journey through Hanoi, Ha Long Bay, and Hoi An, blending culture, scenery, food, and nightlife.",
   location: "Vietnam",
   duration: "8 days",
-  price: "$1,895",
-  priceOriginal: "",
-  priceNote: "",
+  price: usd(tripPrice),
+  priceOriginal: blackFridayActive ? usd(standardPrice) : "",
+  priceNote: blackFridayActive ? `Black Friday · Save US${usd(blackFridayDiscount)} through Nov 30` : "",
+  promotion: blackFridayActive
+    ? {
+        label: "Black Friday",
+        message: `Save US${usd(blackFridayDiscount)} on Best of Vietnam`,
+        detail: `Through Nov 30 · US${usd(tripPrice)} per person`,
+      }
+    : undefined,
   ctaLabel: "Reserve Now $500",
   startDate: "April 10th",
   heroImage: vietnamHero,
@@ -258,8 +273,9 @@ export const vietnamData = {
       ],
     },
   ],
-  paymentPlanDescription:
-    "Secure your place with a $500 non-refundable deposit and pay the remaining balance in four installments.",
+  paymentPlanDescription: blackFridayActive
+    ? `Secure your place with a $500 non-refundable deposit and save US${usd(blackFridayDiscount)} on your final payment.`
+    : "Secure your place with a $500 non-refundable deposit and pay the remaining balance in four installments.",
   paymentPlans: [
     {
       title: "Early Bird Price",
@@ -275,16 +291,18 @@ export const vietnamData = {
       note: "Single room: add the $395 supplement to payment 1, making that payment $719 and the trip total $2,190.",
     },
     {
-      title: "Standard Price",
-      price: "$1,895",
+      title: blackFridayActive ? "Black Friday Price" : "Standard Price",
+      price: usd(tripPrice),
+      featured: blackFridayActive,
+      badge: blackFridayActive ? `Save US${usd(blackFridayDiscount)}` : undefined,
       payments: [
         { label: "Deposit at booking", amount: "$500" },
         { label: "Payment 1 due October 15, 2026", amount: "$349" },
         { label: "Payment 2 due November 15, 2026", amount: "$349" },
         { label: "Payment 3 due January 15, 2027", amount: "$349" },
-        { label: "Final payment due February 15, 2027", amount: "$348" },
+        { label: "Final payment due February 15, 2027", amount: usd(standardFinalPayment - discount) },
       ],
-      note: "Single room: add the $395 supplement to payment 1, making that payment $744 and the trip total $2,290.",
+      note: `Single room: add the $395 supplement to payment 1, making that payment $744 and the trip total ${usd(tripPrice + singleRoomSupplement)}.`,
     },
   ],
   faqs: [
