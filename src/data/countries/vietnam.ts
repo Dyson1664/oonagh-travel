@@ -38,12 +38,12 @@ export const vietnamData = {
   duration: "8 days",
   price: usd(tripPrice),
   priceOriginal: blackFridayActive ? usd(standardPrice) : "",
-  priceNote: blackFridayActive ? `Black Friday · Save US${usd(blackFridayDiscount)} through Nov 30` : "",
+  priceNote: blackFridayActive ? `Black Friday · Save US${usd(blackFridayDiscount)}` : "",
   promotion: blackFridayActive
     ? {
         label: "Black Friday",
         message: `Save US${usd(blackFridayDiscount)} on Best of Vietnam`,
-        detail: `Through Nov 30 · US${usd(tripPrice)} per person`,
+        detail: `US${usd(tripPrice)} per person`,
       }
     : undefined,
   ctaLabel: "Reserve Now $500",
